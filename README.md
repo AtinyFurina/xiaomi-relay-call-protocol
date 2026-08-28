@@ -10,6 +10,8 @@ Xiaomi 跨设备「电话协同」（relayCall）私有协议逆向研究文档�
 
 ## 内容索引
 
+### 文档（docs/）
+
 | 文档 | 主题 |
 | --- | --- |
 | [docs/01-mi-telephone-protocol.md](docs/01-mi-telephone-protocol.md) | 核心协议：`com.windows.phone:relayCall`，JSON over micont channel，消息类型、会话生命周期、mDNS 发现与通道方向 |
@@ -21,6 +23,14 @@ Xiaomi 跨设备「电话协同」（relayCall）私有协议逆向研究文档�
 | [docs/07-macos-native-capabilities.md](docs/07-macos-native-capabilities.md) | macOS 第三方通话类 App 的原生能力天花板：CallKit 缺失、通知限制、蓝牙 HF 角色实测判死 |
 | [docs/08-audio-channel-survey.md](docs/08-audio-channel-survey.md) | 音频通道选型（Opus over UDP / aoo / WebRTC 对比）与竞品盘点（scrcpy、Phone Link、KDE Connect 等） |
 
+### 代码（code/）
+
+| 目录 | 内容 |
+| --- | --- |
+| [code/android/](code/android/) | 手机端免 root 探针：CALL_AUDIO_INTERCEPTION 探测、下行录音 PoC（Java） |
+| [code/macos/](code/macos/) | e0 系列：micontinuity_sdk 通道注册 / 账号注入 / 密钥读取探针（ObjC++） |
+| [code/mtp-legacy/](code/mtp-legacy/) | 早期 MTP SDK 探测五件套与蓝牙 HFP 桥（历史资产） |
+
 ## 关键结论速览
 
 1. **两代协议并存**：Windows 电脑管家的 `com.windows.phone:relayCall`（JSON over micont channel）与 HyperOS 3 手机内的 `com.xiaomi.mirror:synergy` / `pcmanager:synergy`（protobuf 控制面 + MirrorControl P2P UDP 音频，8kHz AAC，ECDH+AES）是两套独立协议。
@@ -31,16 +41,18 @@ Xiaomi 跨设备「电话协同」（relayCall）私有协议逆向研究文档�
 
 ## 许可
 
-本仓库文档采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。引用请署名并保持相同许可。
+- **代码（`code/`）**：GNU GPL v3.0，全文见 [code/LICENSE.GPL-3.0.txt](code/LICENSE.GPL-3.0.txt)
+- **文档（`docs/`、本 README）**：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，全文见根目录 LICENSE
 
-配套客户端项目（如将来发布代码）将以 GPL-3.0 分发。
+引用请署名并保持相同许可。
 
 ## 免责声明
 
-- 本文档集是独立安全研究产物，与小米公司无任何关联，亦未获得其任何支持。
-- 文档仅描述协议格式、公开 AOSP 源码分析与真机观测结果，**不包含任何小米专有代码**。
-- 文中出现的设备标识、账号、电话号码、主机名等个人信息**均已脱敏**，示例值以 `<...>` 占位或使用掩码。
-- 本文档仅供学习、互操作与安全研究用途。
+- 本文档集与代码是独立安全研究产物，与小米公司无任何关联，亦未获得其任何支持。
+- 文档仅描述协议格式、公开 AOSP 源码分析与真机观测结果，**不包含任何小米专有代码**；代码为研究者自研探针。
+- 文中出现的设备标识、账号、电话号码、主机名等个人信息**均已脱敏**，示例值以 `<...>` 占位或使用掩码；代码中的 UID / 设备 ID / IP / 路径已替换为占位值（见 `code/README.md`）。
+- **`code/macos/` 下的探针含伪账号注入、SDK patch 与密钥读取手法**，在部分司法辖区可能触及反规避条款并可能违反小米用户协议；仅限在自己合法持有的设备上进行互操作与安全研究。
+- 本仓库内容仅供学习、互操作与安全研究用途。
 
 ## 关联项目
 
