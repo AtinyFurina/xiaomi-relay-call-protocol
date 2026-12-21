@@ -41,10 +41,7 @@ Xiaomi 跨设备「电话协同」（relayCall）私有协议逆向研究文档�
 
 ## 许可
 
-- **代码（`code/`）**：GNU GPL v3.0，全文见 [code/LICENSE.GPL-3.0.txt](code/LICENSE.GPL-3.0.txt)
-- **文档（`docs/`、本 README）**：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，全文见根目录 LICENSE
-
-引用请署名并保持相同许可。
+本仓库全部内容（包括 `docs/` 文档、`code/` 探针代码及本 README）统一采用 **[MITNC-1.0](LICENSE)**（`LicenseRef-MITNC-1.0`，MIT + No Claude）许可，全文见根目录 [LICENSE](LICENSE)。
 
 ## 免责声明
 

@@ -4,9 +4,7 @@
 
 ## 许可
 
-本目录下全部代码以 **GNU General Public License v3.0（GPL-3.0）** 分发，全文见 [LICENSE.GPL-3.0.txt](LICENSE.GPL-3.0.txt)。
-
-仓库其余部分（`docs/`、`README.md`）以 CC BY-SA 4.0 分发，见仓库根目录 LICENSE。
+本目录下全部代码与仓库其余部分统一以 **[MITNC-1.0](../LICENSE)**（`LicenseRef-MITNC-1.0`）分发，全文见仓库根目录 [LICENSE](../LICENSE)。
 
 ## 目录
 
